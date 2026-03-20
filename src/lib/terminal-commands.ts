@@ -21,12 +21,17 @@ const HELP_TEXT = [
 
 const FILES: Record<string, string[]> = {
   "about.md": [
-    "# Pharath Sathya (Nick)",
+    "# Pharath Sathya",
     "",
-    "ML/CS researcher. GPU whisperer. Builder.",
+    "Lead ML Engineer · Kyoto University IST · Kurohashi Lab",
     "",
-    "I work on efficient LLM inference — KV cache compression,",
-    "speculative decoding, tensor parallelism.",
+    "Senior-year EEE student at Kyoto University. Researching multi-agent",
+    "AI systems and collective intelligence at the Language Media Processing Lab.",
+    "Starting M.S. at Kyoto University, April 2026.",
+    "",
+    "Lead ML Engineer at Senren, Inc. — production NLP systems.",
+    "Previously: Hardware Research Engineer at University of Tsukuba",
+    "(precision timing circuits for Quantum Sensing).",
     "",
     "The kind of problems where the right answer is a CUDA kernel.",
     "",

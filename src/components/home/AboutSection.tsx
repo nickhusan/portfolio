@@ -2,9 +2,10 @@ import { AnimateIn } from "@/components/ui/AnimateIn";
 import { Badge } from "@/components/ui/Badge";
 
 const skills = [
-  "CUDA", "PyTorch", "Triton", "vLLM", "Python",
-  "C++", "Distributed Training", "Quantization",
-  "Speculative Decoding", "Next.js", "TypeScript",
+  "NLP", "Multi-agent Systems", "Python", "PyTorch",
+  "Signal Processing", "Embedded Systems", "C/C++",
+  "Computer Vision", "LLM Evaluation", "CUDA",
+  "Verilog", "TypeScript",
 ];
 
 export function AboutSection() {
@@ -25,19 +26,24 @@ export function AboutSection() {
           <AnimateIn delay={0.15}>
             <div className="space-y-4 text-white/60 leading-relaxed">
               <p>
-                ML/CS researcher focused on efficient LLM inference. I care about
-                the gap between benchmark numbers and what actually runs fast on
-                real hardware.
+                Senior-year Electrical & Electronics Engineering student at Kyoto University,
+                operating at the intersection of Signal Processing, Embedded Systems, and AI.
+                In April 2026, I begin my M.S. at Kyoto University continuing research at the
+                Language Media Processing Lab (Kurohashi Lab).
               </p>
               <p>
-                Most of my work lives at the intersection of systems and ML —
-                KV cache compression, speculative decoding, tensor parallelism.
-                The kind of problems where the right answer is a C++ kernel, not
-                a config flag.
+                My research focuses on multi-agent AI systems and collective intelligence in
+                creative problem-solving. My current work evaluates AI creativity in
+                storytelling — and I want to extend it to audio, image, and video.
+                When LM-as-judge experiments diverge completely from human ground truth,
+                that's not a failure to me. That's a gold mine.
               </p>
               <p>
-                Two publications so far. Working on making long-context inference
-                not terrible.
+                Beyond academia, I'm Lead ML Engineer at Senren, Inc., architecting
+                automation logic for production NLP services. Previously I designed
+                precision timing circuits for Quantum Sensing at the University of Tsukuba.
+                I like sitting where hardware meets software — understanding both sides is
+                an unfair advantage.
               </p>
             </div>
           </AnimateIn>

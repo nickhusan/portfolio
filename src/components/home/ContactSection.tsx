@@ -19,8 +19,9 @@ export function ContactSection() {
 
         <AnimateIn delay={0.15}>
           <p className="text-white/40 mb-12 max-w-lg leading-relaxed">
-            Open to research collaborations, internships, and interesting
-            systems problems. Not looking for vibe-check interviews.
+            Open to research collaborations, full-time roles, and anything at
+            the edge of what current AI can actually do. Starting M.S. at
+            Kyoto University in April 2026.
           </p>
         </AnimateIn>
 
@@ -28,8 +29,8 @@ export function ContactSection() {
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
             {[
               { label: "Email", href: `mailto:${siteConfig.email}`, value: siteConfig.email },
-              { label: "GitHub", href: siteConfig.github, value: "pharath" },
-              { label: "LinkedIn", href: siteConfig.linkedin, value: "in/pharath" },
+              { label: "GitHub", href: siteConfig.github, value: "nickhusan" },
+              { label: "LinkedIn", href: siteConfig.linkedin, value: "sathya-pharath" },
               { label: "CV", href: siteConfig.cv, value: "Download PDF" },
             ].map((link) => (
               <a

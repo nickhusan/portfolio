@@ -1,15 +1,15 @@
 export const siteConfig = {
-  name: "Nick Sathya",
+  name: "Pharath Sathya",
   handle: "nick.dev",
-  tagline: "ML researcher. GPU whisperer. Builder.",
+  tagline: "Lead ML Engineer · Kyoto University IST · Kurohashi Lab",
   description:
-    "ML/CS researcher working on LLMs and GPU systems. Two publications, too many CUDA errors.",
+    "Lead ML Engineer at Senren, Inc. Graduate researcher at Kyoto University's Language Media Processing Laboratory (Kurohashi Lab).",
   url: "https://nick.dev",
-  email: "pharath@example.com",
-  github: "https://github.com/pharath",
-  linkedin: "https://linkedin.com/in/pharath",
+  email: "sathyapharath.career@gmail.com",
+  github: "https://github.com/nickhusan",
+  linkedin: "https://www.linkedin.com/in/sathya-pharath-190b81156/",
   twitter: "https://twitter.com/pharath",
-  cv: "/Nick_CV.pdf",
+  cv: "/PHARATHSATHYACV-2.pdf",
   nav: [
     { label: "Home", href: "/" },
     { label: "Learn Log", href: "/learn-log" },
