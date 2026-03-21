@@ -45,4 +45,5 @@ export interface Project {
   url?: string;
   github_url?: string;
   date: string;
+  content: string;
 }

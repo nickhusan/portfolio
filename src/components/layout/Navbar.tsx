@@ -50,6 +50,12 @@ export function Navbar() {
             </Link>
           );
         })}
+        <button
+          onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))}
+          className="text-[11px] font-mono text-white/20 border border-white/10 rounded px-1.5 py-0.5 hover:text-white/40 hover:border-white/20 transition-colors hidden sm:block"
+        >
+          ⌘K
+        </button>
       </nav>
     </motion.header>
   );

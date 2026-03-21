@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import Link from "next/link";
 import { getAllLLMReviews, getLLMReview } from "@/lib/content";
+import { mdxComponents } from "@/components/mdx";
 import type { Metadata } from "next";
 
 interface PageProps {
@@ -102,6 +103,7 @@ export default async function LLMReviewPage({ params }: PageProps) {
       <div className="prose prose-invert prose-pre:bg-[#0f0f0f] prose-pre:border prose-pre:border-white/8 prose-code:text-blue-300 prose-code:font-mono prose-headings:font-bold prose-a:text-blue-400 max-w-none">
         <MDXRemote
           source={review.content}
+          components={mdxComponents}
           options={{
             mdxOptions: {
               remarkPlugins: [remarkGfm],

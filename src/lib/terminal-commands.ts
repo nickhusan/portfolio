@@ -5,6 +5,10 @@ export interface CommandResult {
   type?: "normal" | "error" | "success" | "matrix";
 }
 
+export interface CommandContext {
+  history?: string[];
+}
+
 const HELP_TEXT = [
   "Available commands:",
   "",
@@ -14,9 +18,12 @@ const HELP_TEXT = [
   "  pwd             print working directory",
   "  neofetch        system info",
   "  nvidia-smi      GPU status",
+  "  history         command history",
   "  help            show this message",
   "",
-  "Try: cat about.md, cat research.md, cat contact.md",
+  "Pipe support: cmd | grep <pattern>, cmd | head -n <N>, cmd | wc -l",
+  "",
+  "Try: cat about.md, cat projects.md, neofetch | grep GPU",
 ];
 
 const FILES: Record<string, string[]> = {
@@ -69,14 +76,79 @@ const FILES: Record<string, string[]> = {
     "",
     "Source: https://github.com/pharath/portfolio",
   ],
+  "projects.md": [
+    "# Projects",
+    "",
+    "## vLLM Benchmark Suite",
+    "End-to-end benchmarking toolkit for vLLM serving.",
+    "Tags: python, cuda, vllm, benchmarking",
+    "GitHub: https://github.com/nickhusan/vllm-benchmark-suite",
+    "",
+    "## GPU Kernel Playground",
+    "Collection of annotated CUDA kernels for learning GPU programming.",
+    "Tags: cuda, c++, gpu, education",
+    "GitHub: https://github.com/nickhusan/gpu-kernel-playground",
+    "",
+    "## Kanji Transformer",
+    "Seq2seq model for Japanese kanji reading prediction.",
+    "Tags: pytorch, nlp, japanese, transformers",
+    "GitHub: https://github.com/nickhusan/kanji-transformer",
+    "URL: https://kanji.nick.dev",
+  ],
 };
 
 const LS_OUTPUT = [
-  "about.md    research.md    contact.md    README.md",
+  "about.md    research.md    contact.md    projects.md    README.md",
 ];
 
-export function processCommand(input: string): CommandResult {
+function pipeTo(lines: string[], pipeCmd: string): CommandResult {
+  const trimmed = pipeCmd.trim();
+  const [cmd, ...args] = trimmed.split(/\s+/);
+
+  switch (cmd) {
+    case "grep": {
+      const pattern = args.join(" ");
+      if (!pattern) return { output: ["grep: missing pattern"], type: "error" };
+      const filtered = lines.filter((l) =>
+        l.toLowerCase().includes(pattern.toLowerCase())
+      );
+      return { output: filtered.length ? filtered : ["(no matches)"] };
+    }
+    case "head": {
+      const nFlag = args.indexOf("-n");
+      const n = nFlag !== -1 ? parseInt(args[nFlag + 1], 10) : 10;
+      return { output: lines.slice(0, isNaN(n) ? 10 : n) };
+    }
+    case "wc":
+      if (args[0] === "-l") {
+        return { output: [`${lines.length}`] };
+      }
+      return { output: [`${lines.length} lines`] };
+    default:
+      return { output: [`pipe: unknown command: ${cmd}`], type: "error" };
+  }
+}
+
+export function processCommand(
+  input: string,
+  context?: CommandContext
+): CommandResult {
   const trimmed = input.trim();
+
+  // Handle pipes
+  if (trimmed.includes("|")) {
+    const [left, ...rest] = trimmed.split("|");
+    const leftResult = processCommand(left.trim(), context);
+    if (leftResult.type === "error") return leftResult;
+    let lines = leftResult.output;
+    for (const segment of rest) {
+      const result = pipeTo(lines, segment);
+      if (result.type === "error") return result;
+      lines = result.output;
+    }
+    return { output: lines };
+  }
+
   const [cmd, ...args] = trimmed.split(/\s+/);
 
   switch (cmd.toLowerCase()) {
@@ -89,10 +161,10 @@ export function processCommand(input: string): CommandResult {
     case "dir":
       return {
         output: [
-          "total 4",
+          "total 5",
           ...LS_OUTPUT,
           "",
-          "learn-log/    llm-reviews/    papers/",
+          "learn-log/    llm-reviews/    papers/    projects/",
         ],
       };
 
@@ -119,6 +191,14 @@ export function processCommand(input: string): CommandResult {
         };
       }
       return { output: content };
+    }
+
+    case "history": {
+      const h = context?.history ?? [];
+      if (h.length === 0) return { output: ["(no history)"] };
+      return {
+        output: h.map((cmd, i) => `  ${String(i + 1).padStart(4)}  ${cmd}`),
+      };
     }
 
     case "neofetch": {

@@ -23,8 +23,9 @@ function mkLine(type: HistoryLine["type"], content: string): HistoryLine {
 const TAB_COMPLETIONS = [
   "help", "ls", "cat", "whoami", "pwd",
   "neofetch", "nvidia-smi", "sudo", "cowsay",
-  "matrix", "clear", "echo",
-  "cat about.md", "cat research.md", "cat contact.md", "cat README.md",
+  "matrix", "clear", "echo", "history",
+  "cat about.md", "cat research.md", "cat contact.md",
+  "cat projects.md", "cat README.md",
 ];
 
 export function Terminal() {
@@ -60,7 +61,7 @@ export function Terminal() {
     setHistIdx(-1);
     setInput("");
 
-    const result = processCommand(cmd);
+    const result = processCommand(cmd, { history: cmdHistory });
 
     if (result.output.includes("__CLEAR__")) {
       setHistory([]);

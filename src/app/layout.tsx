@@ -5,6 +5,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { Analytics } from "@vercel/analytics/next";
 import { siteConfig } from "@/config/site";
 
 const geistSans = Geist({
@@ -40,6 +43,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -56,6 +64,9 @@ export default function RootLayout({
           <Footer />
           <BackToTop />
         </SmoothScroll>
+        <CommandPalette />
+        <CustomCursor />
+        <Analytics />
       </body>
     </html>
   );

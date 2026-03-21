@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import { Badge } from "@/components/ui/Badge";
 import type { Project } from "@/lib/types";
@@ -27,9 +28,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <AnimateIn key={project.slug} delay={0.1 + i * 0.1}>
               <div className="group border border-white/8 rounded-xl p-6 hover:border-blue-500/30 hover:-translate-y-0.5 transition-all duration-200 bg-white/[0.02] h-full flex flex-col">
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="text-lg font-semibold text-white group-hover:text-blue-300 transition-colors leading-snug">
+                  <Link href={`/projects/${project.slug}`} className="text-lg font-semibold text-white group-hover:text-blue-300 transition-colors leading-snug">
                     {project.title}
-                  </h3>
+                  </Link>
                   <div className="flex gap-2 shrink-0">
                     {project.github_url && (
                       <a

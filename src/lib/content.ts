@@ -123,7 +123,7 @@ export function getAllPapers(): Paper[] {
 export function getAllProjects(): Project[] {
   return readDir("projects")
     .map((f) =>
-      parseFile("projects", f, (slug, data) => ({
+      parseFile("projects", f, (slug, data, content) => ({
         slug,
         title: data.title as string,
         description: data.description as string,
@@ -131,7 +131,24 @@ export function getAllProjects(): Project[] {
         url: data.url as string | undefined,
         github_url: data.github_url as string | undefined,
         date: data.date as string,
+        content,
       }))
     )
     .sort((a, b) => (a.date > b.date ? -1 : 1));
+}
+
+export function getProject(slug: string): Project | null {
+  const files = readDir("projects");
+  const file = files.find((f) => f.replace(/\.md$/, "") === slug);
+  if (!file) return null;
+  return parseFile("projects", file, (slug, data, content) => ({
+    slug,
+    title: data.title as string,
+    description: data.description as string,
+    tags: (data.tags as string[]) ?? [],
+    url: data.url as string | undefined,
+    github_url: data.github_url as string | undefined,
+    date: data.date as string,
+    content,
+  }));
 }
