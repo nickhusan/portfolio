@@ -37,6 +37,15 @@ export interface Paper {
   code_url?: string;
 }
 
+export interface BlogPost {
+  slug: string;
+  title: string;
+  date: string;
+  tags: string[];
+  summary: string;
+  content: string;
+}
+
 export interface Project {
   slug: string;
   title: string;

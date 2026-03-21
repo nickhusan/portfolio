@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { LearnLogEntry, LLMReview, Paper, Project } from "./types";
+import type { BlogPost, LearnLogEntry, LLMReview, Paper, Project } from "./types";
 
 const contentDir = path.join(process.cwd(), "content");
 
@@ -21,6 +21,36 @@ function parseFile<T>(
   const { data, content } = matter(raw);
   const slug = filename.replace(/\.md$/, "");
   return transform(slug, data as Record<string, unknown>, content.trim());
+}
+
+// Blog
+export function getAllBlogPosts(): BlogPost[] {
+  return readDir("blog")
+    .map((f) =>
+      parseFile("blog", f, (slug, data, content) => ({
+        slug,
+        title: data.title as string,
+        date: data.date as string,
+        tags: (data.tags as string[]) ?? [],
+        summary: data.summary as string,
+        content,
+      }))
+    )
+    .sort((a, b) => (a.date > b.date ? -1 : 1));
+}
+
+export function getBlogPost(slug: string): BlogPost | null {
+  const files = readDir("blog");
+  const file = files.find((f) => f.replace(/\.md$/, "") === slug);
+  if (!file) return null;
+  return parseFile("blog", file, (slug, data, content) => ({
+    slug,
+    title: data.title as string,
+    date: data.date as string,
+    tags: (data.tags as string[]) ?? [],
+    summary: data.summary as string,
+    content,
+  }));
 }
 
 // Learn Log

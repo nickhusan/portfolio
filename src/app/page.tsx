@@ -4,6 +4,7 @@ import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { PapersSection } from "@/components/home/PapersSection";
 import { ContactSection } from "@/components/home/ContactSection";
+import { ReferencesSection } from "@/components/home/ReferencesSection";
 import { getAllPapers, getAllProjects } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 
@@ -35,6 +36,7 @@ export default function Home() {
       <ExperienceSection />
       <ProjectsSection projects={projects} />
       <PapersSection papers={papers} />
+      <ReferencesSection />
       <ContactSection />
     </>
   );

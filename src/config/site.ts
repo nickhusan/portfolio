@@ -12,8 +12,9 @@ export const siteConfig = {
   cv: "/PHARATHSATHYACV-2.pdf",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Learn Log", href: "/learn-log" },
-    { label: "LLM Reviews", href: "/llm-reviews" },
+    { label: "Blog", href: "/blog" },
+    { label: "Papers", href: "/papers" },
+    { label: "Resume", href: "/resume" },
     { label: "Terminal", href: "/terminal" },
   ],
 };

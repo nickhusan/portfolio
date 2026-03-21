@@ -1,4 +1,10 @@
-import { getAllLearnLogEntries, getAllLLMReviews, getAllProjects } from "@/lib/content";
+import {
+  getAllBlogPosts,
+  getAllLearnLogEntries,
+  getAllLLMReviews,
+  getAllPapers,
+  getAllProjects,
+} from "@/lib/content";
 import { siteConfig } from "@/config/site";
 
 export interface SearchItem {
@@ -14,6 +20,31 @@ export function GET() {
   // Nav pages
   for (const nav of siteConfig.nav) {
     items.push({ title: nav.label, href: nav.href, category: "Pages" });
+  }
+
+  // Extra pages (not in main nav but searchable)
+  items.push({ title: "Research Interests", href: "/research", category: "Pages" });
+  items.push({ title: "Now", href: "/now", category: "Pages" });
+  items.push({ title: "Learn Log", href: "/learn-log", category: "Pages" });
+  items.push({ title: "LLM Reviews", href: "/llm-reviews", category: "Pages" });
+
+  // Blog posts
+  for (const post of getAllBlogPosts()) {
+    items.push({
+      title: post.title,
+      href: `/blog/${post.slug}`,
+      category: "Blog",
+      tags: post.tags,
+    });
+  }
+
+  // Papers
+  for (const paper of getAllPapers()) {
+    items.push({
+      title: paper.title,
+      href: "/papers",
+      category: "Papers",
+    });
   }
 
   // Learn log

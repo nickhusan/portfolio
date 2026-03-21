@@ -10,35 +10,59 @@ interface TimelineItem {
 
 const timeline: TimelineItem[] = [
   {
-    title: "M.S. Student — Language Media Processing Lab",
-    org: "Kyoto University (Kurohashi Lab)",
-    period: "Apr 2026 – Present",
+    title: "M.S. in Informatics (Intelligence Science and Technology)",
+    org: "Kyoto University — Kurohashi Lab",
+    period: "Apr 2026 – Mar 2028",
     description:
-      "Graduate research on multi-agent AI systems and collective intelligence in creative problem-solving. Extending AI creativity evaluation to multimodal domains.",
+      "Research focus: NLP, LLM Alignment with Human Creativity, LLM-as-a-Judge, Multimodal Foundation Models, Multi-Agent Systems, and Low-Resource Language Processing (Khmer).",
     type: "education",
   },
   {
-    title: "Lead ML Engineer",
+    title: "Lead AI Engineer",
     org: "Senren, Inc.",
-    period: "2024 – Present",
+    period: "Aug 2025 – Present",
     description:
-      "Architecting automation logic for production NLP services. Leading model evaluation, deployment pipelines, and inference optimization with vLLM.",
+      "Architecting prompt optimization with DSPy, leading experimental-to-production NLP transitions. Own model selection decisions and cross-stack integration.",
     type: "work",
   },
   {
-    title: "B.E. Electrical & Electronics Engineering",
-    org: "Kyoto University",
-    period: "2022 – 2026",
+    title: "AI Research Engineer",
+    org: "KyotoAI (Government Subsidized Startup)",
+    period: "Nov 2025 – Present",
     description:
-      "Focus on signal processing, embedded systems, and AI. Research at the intersection of hardware and machine learning.",
+      "Training custom reward models with RL, optimizing RMSearch for retrieval. Built LLM coding benchmarking suite against BigCodeBench for B2B enterprise deployments.",
+    type: "work",
+  },
+  {
+    title: "Undergraduate Researcher — LLM Alignment & Evaluation",
+    org: "Kyoto University — Kurohashi Lab",
+    period: "Apr 2025 – Mar 2026",
+    description:
+      "Authored preprint on AI Creativity Evaluation (arXiv:2601.03698), presented at NLP2026. Benchmarked SOTA open-weight and proprietary models on reasoning and alignment.",
     type: "education",
   },
   {
-    title: "Research Intern — Quantum Sensing",
-    org: "University of Tsukuba",
-    period: "Summer 2024",
+    title: "B.S. in Electrical and Electronics Engineering",
+    org: "Kyoto University",
+    period: "Apr 2022 – Mar 2026",
     description:
-      "Designed precision timing circuits for quantum sensing applications. Hardware-software co-design for measurement systems.",
+      "Graduation thesis: Evaluation of Large Language Models on Human Creativity Alignment. Signal processing, embedded systems, and AI.",
+    type: "education",
+  },
+  {
+    title: "Hardware Research Engineer (Quantum Sensing)",
+    org: "University of Tsukuba",
+    period: "Aug 2024",
+    description:
+      "Designed digital pulse generation circuits and calibrated precision measurement setups for quantum sensing applications.",
+    type: "work",
+  },
+  {
+    title: "Trilingual Technical Interpreter",
+    org: "Hanamizuki Co. Ltd",
+    period: "Apr 2023 – Present",
+    description:
+      "Japanese ↔ English ↔ Khmer. Official interpreter for the Prime Minister of Cambodia's security detail during state visits.",
     type: "work",
   },
 ];

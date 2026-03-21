@@ -23,7 +23,7 @@ const HELP_TEXT = [
   "",
   "Pipe support: cmd | grep <pattern>, cmd | head -n <N>, cmd | wc -l",
   "",
-  "Try: cat about.md, cat projects.md, neofetch | grep GPU",
+  "Try: cat about.md, cat blog.md, cat projects.md, neofetch | grep GPU",
 ];
 
 const FILES: Record<string, string[]> = {
@@ -49,13 +49,13 @@ const FILES: Record<string, string[]> = {
   "research.md": [
     "# Publications",
     "",
-    "1. Adaptive KV Cache Compression for Long-Context LLM Inference",
-    "   ICML 2026 · Pharath Sathya, Sarah Chen, James Liu",
-    "   62% VRAM reduction, <1.2% accuracy loss at 4x compression",
+    "1. Evaluation Framework for AI Creativity: A Case Study Based on Story Generation",
+    "   NLP2026 (NLP Society of Japan) · Pharath Sathya, Yin Jou Huang, Fei Cheng",
+    "   arXiv:2601.03698 — 4-dimensional creativity evaluation framework",
     "",
-    "2. Heterogeneous Speculative Decoding Across GPU Tiers",
-    "   NeurIPS 2025 · Pharath Sathya, Raj Patel",
-    "   31% latency reduction on mixed A100/H100 clusters",
+    "2. Creativity Is Not Enjoyment: Rethinking Human Evaluation of AI Story Generation",
+    "   ANLP (Advanced NLP) · Pharath Sathya, Yin Jou Huang, Fei Cheng",
+    "   Creativity vs. enjoyment trade-off in AI story generation",
   ],
   "contact.md": [
     "# Contact",
@@ -79,26 +79,29 @@ const FILES: Record<string, string[]> = {
   "projects.md": [
     "# Projects",
     "",
-    "## vLLM Benchmark Suite",
-    "End-to-end benchmarking toolkit for vLLM serving.",
-    "Tags: python, cuda, vllm, benchmarking",
-    "GitHub: https://github.com/nickhusan/vllm-benchmark-suite",
+    "## AI Creativity Evaluation Framework",
+    "Human-grounded evaluation framework for AI story creativity.",
+    "Tags: nlp, llm, evaluation, creativity",
     "",
-    "## GPU Kernel Playground",
-    "Collection of annotated CUDA kernels for learning GPU programming.",
-    "Tags: cuda, c++, gpu, education",
-    "GitHub: https://github.com/nickhusan/gpu-kernel-playground",
+    "## DSPy Prompt Automation Pipeline",
+    "Production prompt optimization at Senren using DSPy.",
+    "Tags: dspy, python, nlp, production, prompt-engineering",
     "",
-    "## Kanji Transformer",
-    "Seq2seq model for Japanese kanji reading prediction.",
-    "Tags: pytorch, nlp, japanese, transformers",
-    "GitHub: https://github.com/nickhusan/kanji-transformer",
-    "URL: https://kanji.nick.dev",
+    "## RMSearch: Reward Model Training & LLM Benchmarking",
+    "RL pipeline for reward models + BigCodeBench evaluation suite.",
+    "Tags: reinforcement-learning, reward-modeling, python, benchmarking",
+  ],
+  "blog.md": [
+    "# Blog",
+    "",
+    "## Rethinking How We Evaluate AI Creativity",
+    "2026-01-15 · Tags: llm, creativity, evaluation, research",
+    "Why novelty alone doesn't make a good AI-generated story.",
   ],
 };
 
 const LS_OUTPUT = [
-  "about.md    research.md    contact.md    projects.md    README.md",
+  "about.md    blog.md    contact.md    projects.md    research.md    README.md",
 ];
 
 function pipeTo(lines: string[], pipeCmd: string): CommandResult {
@@ -161,10 +164,10 @@ export function processCommand(
     case "dir":
       return {
         output: [
-          "total 5",
+          "total 6",
           ...LS_OUTPUT,
           "",
-          "learn-log/    llm-reviews/    papers/    projects/",
+          "blog/    learn-log/    llm-reviews/    papers/    projects/",
         ],
       };
 

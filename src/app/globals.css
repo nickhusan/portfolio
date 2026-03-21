@@ -60,13 +60,6 @@ body {
   }
 }
 
-/* Custom cursor — hide default on desktop */
-@media (pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-}
-
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
