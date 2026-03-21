@@ -18,7 +18,7 @@ function RatingBar({ rating }: { rating: number }) {
 export function ReviewCard({ review }: { review: LLMReview }) {
   return (
     <Link href={`/llm-reviews/${review.slug}`} className="group block">
-      <article className="border border-white/8 rounded-xl p-5 hover:border-white/20 hover:bg-white/[0.02] transition-all">
+      <article className="border border-white/8 rounded-xl p-5 hover:border-white/20 hover:bg-white/[0.02] hover:-translate-y-0.5 transition-all duration-200">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <h3 className="text-white font-semibold group-hover:text-blue-300 transition-colors">

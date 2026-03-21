@@ -5,6 +5,8 @@ import rehypePrettyCode from "rehype-pretty-code";
 import Link from "next/link";
 import { getAllLearnLogEntries, getLearnLogEntry } from "@/lib/content";
 import { Badge } from "@/components/ui/Badge";
+import { getReadingTime } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 
 interface PageProps {
@@ -28,8 +30,22 @@ export default async function LearnLogEntryPage({ params }: PageProps) {
   const entry = getLearnLogEntry(slug);
   if (!entry) notFound();
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.title,
+    description: entry.summary,
+    datePublished: entry.date,
+    author: { "@type": "Person", name: siteConfig.name },
+    keywords: entry.tags,
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-6 pt-32 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Link
         href="/learn-log"
         className="text-sm text-white/30 hover:text-white/60 font-mono transition-colors mb-8 inline-block"
@@ -38,7 +54,9 @@ export default async function LearnLogEntryPage({ params }: PageProps) {
       </Link>
 
       <div className="flex items-center gap-3 mb-4">
-        <time className="text-xs font-mono text-white/30">{entry.date}</time>
+        <time className="text-xs font-mono text-white/30">
+          {entry.date} · {getReadingTime(entry.content)}
+        </time>
         {entry.tags.map((tag) => (
           <Badge key={tag}>{tag}</Badge>
         ))}

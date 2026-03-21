@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { LearnLogEntry, LLMReview, Paper } from "./types";
+import type { LearnLogEntry, LLMReview, Paper, Project } from "./types";
 
 const contentDir = path.join(process.cwd(), "content");
 
@@ -117,4 +117,21 @@ export function getAllPapers(): Paper[] {
       code_url: data.code_url as string | undefined,
     }))
   );
+}
+
+// Projects
+export function getAllProjects(): Project[] {
+  return readDir("projects")
+    .map((f) =>
+      parseFile("projects", f, (slug, data) => ({
+        slug,
+        title: data.title as string,
+        description: data.description as string,
+        tags: (data.tags as string[]) ?? [],
+        url: data.url as string | undefined,
+        github_url: data.github_url as string | undefined,
+        date: data.date as string,
+      }))
+    )
+    .sort((a, b) => (a.date > b.date ? -1 : 1));
 }

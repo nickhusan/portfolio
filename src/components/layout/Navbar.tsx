@@ -22,20 +22,31 @@ export function Navbar() {
         {siteConfig.handle}
       </Link>
 
-      <nav className="flex items-center gap-6">
+      <nav className="flex items-center gap-6" aria-label="Main navigation">
         {siteConfig.nav.map((item) => {
-          const active = pathname === item.href;
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`text-sm transition-colors ${
+              aria-current={active ? "page" : undefined}
+              className={`relative text-sm transition-colors ${
                 active
                   ? "text-white"
                   : "text-white/50 hover:text-white/80"
               }`}
             >
               {item.label}
+              {active && (
+                <motion.span
+                  layoutId="nav-dot"
+                  className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-500"
+                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                />
+              )}
             </Link>
           );
         })}
