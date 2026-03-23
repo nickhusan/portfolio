@@ -24,9 +24,9 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
-      <div className="font-mono text-sm text-blue-500 mb-4">$ ls blog/</div>
-      <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">Blog</h1>
-      <p className="text-white/40 mb-10">
+      <div className="font-mono text-sm text-accent mb-4">$ ls blog/</div>
+      <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-3">Blog</h1>
+      <p className="text-text-tertiary mb-10">
         Longer-form writing on AI research, engineering, and things I find
         interesting.
       </p>
@@ -38,7 +38,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-white/30 font-mono text-sm">
+        <p className="text-text-muted font-mono text-sm">
           No posts for tag: {tag}
         </p>
       ) : (
@@ -47,20 +47,20 @@ export default async function BlogPage({ searchParams }: PageProps) {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="block group border border-white/8 rounded-xl p-6 hover:border-white/15 transition-colors bg-white/[0.02]"
+              className="block group glass-card p-6"
             >
               <div className="flex items-center gap-3 mb-2">
-                <time className="text-xs font-mono text-white/30">
+                <time className="text-xs font-mono text-text-muted">
                   {post.date} · {getReadingTime(post.content)}
                 </time>
                 {post.tags.map((t) => (
                   <Badge key={t}>{t}</Badge>
                 ))}
               </div>
-              <h2 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors mb-1">
+              <h2 className="text-lg font-semibold text-text-primary group-hover:text-accent transition-colors mb-1">
                 {post.title}
               </h2>
-              <p className="text-sm text-white/40 leading-relaxed">
+              <p className="text-sm text-text-tertiary leading-relaxed">
                 {post.summary}
               </p>
             </Link>

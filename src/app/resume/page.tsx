@@ -95,21 +95,21 @@ const experience = [
 export default function ResumePage() {
   return (
     <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
-      <div className="font-mono text-sm text-blue-500 mb-4">
+      <div className="font-mono text-sm text-accent mb-4">
         $ cat resume.md
       </div>
       <div className="flex items-start justify-between mb-12">
         <div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
+          <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-2">
             Resume
           </h1>
-          <p className="text-white/40">{siteConfig.tagline}</p>
+          <p className="text-text-tertiary">{siteConfig.tagline}</p>
         </div>
         <a
           href={siteConfig.cv}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-sm font-mono px-4 py-2 border border-white/10 text-white/50 hover:text-white hover:border-white/25 rounded transition-colors"
+          className="shrink-0 text-sm font-mono px-4 py-2 border border-card-border text-text-muted hover:text-text-primary hover:border-border rounded transition-colors"
         >
           Download PDF
         </a>
@@ -117,21 +117,21 @@ export default function ResumePage() {
 
       {/* Education */}
       <section className="mb-14">
-        <h2 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-blue-500" />
+        <h2 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
           Education
         </h2>
         <div className="space-y-6">
           {education.map((e) => (
-            <div key={e.degree} className="pl-5 border-l border-white/8">
-              <p className="text-xs font-mono text-white/30 mb-1">
+            <div key={e.degree} className="pl-5 border-l border-card-border">
+              <p className="text-xs font-mono text-text-muted mb-1">
                 {e.period}
               </p>
-              <h3 className="text-white font-medium mb-0.5">{e.degree}</h3>
-              <p className="text-sm text-blue-400/70 font-mono mb-1">
+              <h3 className="text-text-primary font-medium mb-0.5">{e.degree}</h3>
+              <p className="text-sm text-accent/70 font-mono mb-1">
                 {e.school}
               </p>
-              <p className="text-sm text-white/40">{e.detail}</p>
+              <p className="text-sm text-text-tertiary">{e.detail}</p>
             </div>
           ))}
         </div>
@@ -139,21 +139,21 @@ export default function ResumePage() {
 
       {/* Experience */}
       <section className="mb-14">
-        <h2 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-blue-500" />
+        <h2 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
           Experience
         </h2>
         <div className="space-y-6">
           {experience.map((e) => (
-            <div key={e.role + e.org} className="pl-5 border-l border-white/8">
-              <p className="text-xs font-mono text-white/30 mb-1">
+            <div key={e.role + e.org} className="pl-5 border-l border-card-border">
+              <p className="text-xs font-mono text-text-muted mb-1">
                 {e.period}
               </p>
-              <h3 className="text-white font-medium mb-0.5">{e.role}</h3>
-              <p className="text-sm text-blue-400/70 font-mono mb-1">
+              <h3 className="text-text-primary font-medium mb-0.5">{e.role}</h3>
+              <p className="text-sm text-accent/70 font-mono mb-1">
                 {e.org}
               </p>
-              <p className="text-sm text-white/40">{e.detail}</p>
+              <p className="text-sm text-text-tertiary">{e.detail}</p>
             </div>
           ))}
         </div>
@@ -161,14 +161,14 @@ export default function ResumePage() {
 
       {/* Skills */}
       <section>
-        <h2 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-blue-500" />
+        <h2 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
           Skills
         </h2>
         <div className="space-y-4">
           {Object.entries(skills).map(([category, items]) => (
             <div key={category}>
-              <p className="text-xs font-mono text-white/30 mb-2">
+              <p className="text-xs font-mono text-text-muted mb-2">
                 {category}
               </p>
               <div className="flex flex-wrap gap-2">

@@ -50,13 +50,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
       <Link
         href="/blog"
-        className="text-sm text-white/30 hover:text-white/60 font-mono transition-colors mb-8 inline-block"
+        className="text-sm text-text-muted hover:text-text-secondary font-mono transition-colors mb-8 inline-block"
       >
         ← blog
       </Link>
 
       <div className="flex items-center gap-3 mb-4">
-        <time className="text-xs font-mono text-white/30">
+        <time className="text-xs font-mono text-text-muted">
           {post.date} · {getReadingTime(post.content)}
         </time>
         {post.tags.map((tag) => (
@@ -64,11 +64,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         ))}
       </div>
 
-      <h1 className="text-3xl md:text-4xl font-bold text-white mb-8 leading-tight">
+      <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-8 leading-tight">
         {post.title}
       </h1>
 
-      <div className="prose prose-invert prose-pre:bg-[#0f0f0f] prose-pre:border prose-pre:border-white/8 prose-code:text-blue-300 prose-code:font-mono prose-headings:font-bold prose-a:text-blue-400 max-w-none">
+      <div className="prose dark:prose-invert prose-pre:bg-surface prose-pre:border prose-pre:border-card-border prose-code:text-accent prose-code:font-mono prose-headings:font-bold prose-a:text-accent max-w-none">
         <MDXRemote
           source={post.content}
           components={mdxComponents}

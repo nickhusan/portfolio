@@ -40,13 +40,13 @@ const areas = [
 export default function ResearchPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
-      <div className="font-mono text-sm text-blue-500 mb-4">
+      <div className="font-mono text-sm text-accent mb-4">
         $ cat research-interests.md
       </div>
-      <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
+      <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-3">
         Research Interests
       </h1>
-      <p className="text-white/40 mb-12">
+      <p className="text-text-tertiary mb-12">
         What I&apos;m working on, thinking about, and planning to explore.
       </p>
 
@@ -54,17 +54,17 @@ export default function ResearchPage() {
         {areas.map((area) => (
           <div
             key={area.title}
-            className="border border-white/8 rounded-xl p-6 bg-white/[0.02]"
+            className="glass-card p-6"
           >
             <div className="flex items-start justify-between gap-4 mb-3">
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-text-primary">
                 {area.title}
               </h2>
-              <span className="shrink-0 text-xs font-mono px-2.5 py-1 border border-white/10 text-white/30 rounded">
+              <span className="shrink-0 text-xs font-mono px-2.5 py-1 border border-card-border text-text-muted rounded">
                 {area.status}
               </span>
             </div>
-            <p className="text-sm text-white/40 leading-relaxed mb-3">
+            <p className="text-sm text-text-tertiary leading-relaxed mb-3">
               {area.description}
             </p>
             {area.related.length > 0 && (
@@ -72,7 +72,7 @@ export default function ResearchPage() {
                 {area.related.map((r) => (
                   <span
                     key={r}
-                    className="text-xs font-mono text-blue-400/50 bg-blue-500/5 px-2 py-0.5 rounded"
+                    className="text-xs font-mono text-accent/50 bg-accent/5 px-2 py-0.5 rounded"
                   >
                     {r}
                   </span>

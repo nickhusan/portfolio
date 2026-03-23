@@ -6,7 +6,7 @@ interface BadgeProps {
 export function Badge({ children, className = "" }: BadgeProps) {
   return (
     <span
-      className={`inline-block px-2 py-0.5 text-xs rounded font-mono border border-white/10 bg-white/5 text-gray-400 ${className}`}
+      className={`inline-block px-2 py-0.5 text-xs rounded font-mono border border-card-border bg-card-bg text-text-tertiary ${className}`}
     >
       {children}
     </span>

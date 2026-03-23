@@ -36,9 +36,9 @@ export default async function LLMReviewsPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
-      <div className="font-mono text-sm text-blue-500 mb-4">$ ls llm-reviews/</div>
-      <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">LLM Reviews</h1>
-      <p className="text-white/40 mb-10">
+      <div className="font-mono text-sm text-accent mb-4">$ ls llm-reviews/</div>
+      <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-3">LLM Reviews</h1>
+      <p className="text-text-tertiary mb-10">
         Real hardware. Real benchmarks. Opinions not sponsored.
       </p>
 

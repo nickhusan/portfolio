@@ -101,7 +101,7 @@ export function CommandPalette() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] bg-overlay-bg backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
 
@@ -113,9 +113,9 @@ export function CommandPalette() {
             transition={{ duration: 0.15 }}
             className="fixed top-[20%] left-1/2 -translate-x-1/2 z-[101] w-full max-w-lg"
           >
-            <div className="border border-white/10 rounded-xl bg-[#0f0f0f] shadow-2xl overflow-hidden">
+            <div className="border border-card-border rounded-xl bg-surface shadow-2xl overflow-hidden">
               {/* Input */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-white/5">
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-card-border">
                 <svg
                   width="16"
                   height="16"
@@ -123,7 +123,7 @@ export function CommandPalette() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className="text-white/30 shrink-0"
+                  className="text-text-muted shrink-0"
                 >
                   <circle cx="11" cy="11" r="8" />
                   <path d="M21 21l-4.35-4.35" />
@@ -134,11 +134,11 @@ export function CommandPalette() {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Search pages, posts, reviews..."
-                  className="flex-1 bg-transparent text-sm text-white/90 outline-none placeholder:text-white/20"
+                  className="flex-1 bg-transparent text-sm text-text-secondary outline-none placeholder:text-text-muted"
                   autoComplete="off"
                   spellCheck={false}
                 />
-                <kbd className="text-[10px] font-mono text-white/20 border border-white/10 rounded px-1.5 py-0.5">
+                <kbd className="text-[10px] font-mono text-text-muted border border-card-border rounded px-1.5 py-0.5">
                   ESC
                 </kbd>
               </div>
@@ -146,13 +146,13 @@ export function CommandPalette() {
               {/* Results */}
               <div className="max-h-80 overflow-y-auto p-2">
                 {flatFiltered.length === 0 ? (
-                  <p className="text-sm text-white/30 text-center py-6 font-mono">
+                  <p className="text-sm text-text-muted text-center py-6 font-mono">
                     No results found
                   </p>
                 ) : (
                   Object.entries(grouped).map(([category, categoryItems]) => (
                     <div key={category} className="mb-2">
-                      <p className="text-[10px] font-mono text-white/25 uppercase tracking-wider px-2 py-1">
+                      <p className="text-[10px] font-mono text-text-muted uppercase tracking-wider px-2 py-1">
                         {category}
                       </p>
                       {categoryItems.map((item) => {
@@ -165,8 +165,8 @@ export function CommandPalette() {
                             onMouseEnter={() => setSelectedIdx(idx)}
                             className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                               isSelected
-                                ? "bg-white/[0.08] text-white"
-                                : "text-white/60 hover:bg-white/[0.04]"
+                                ? "bg-card-bg text-text-primary"
+                                : "text-text-secondary hover:bg-card-bg"
                             }`}
                           >
                             {item.title}

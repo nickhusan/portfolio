@@ -5,6 +5,7 @@ import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { PapersSection } from "@/components/home/PapersSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { ReferencesSection } from "@/components/home/ReferencesSection";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { getAllPapers, getAllProjects } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 
@@ -32,11 +33,17 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
+      <SectionDivider />
       <AboutSection />
+      <SectionDivider />
       <ExperienceSection />
+      <SectionDivider />
       <ProjectsSection projects={projects} />
+      <SectionDivider />
       <PapersSection papers={papers} />
+      <SectionDivider />
       <ReferencesSection />
+      <SectionDivider />
       <ContactSection />
     </>
   );

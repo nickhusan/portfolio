@@ -72,20 +72,20 @@ export function ExperienceSection() {
     <section className="py-32 px-6" id="experience">
       <div className="max-w-4xl mx-auto">
         <AnimateIn>
-          <div className="font-mono text-sm text-blue-500 mb-4">
+          <div className="font-mono text-sm text-accent mb-4">
             $ cat experience.md
           </div>
         </AnimateIn>
 
         <AnimateIn delay={0.1}>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-12 heading-underline">
             Experience
           </h2>
         </AnimateIn>
 
-        <div className="relative">
+        <div className="relative mt-8">
           {/* Timeline line */}
-          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-white/10" />
+          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-card-border" />
 
           <div className="space-y-10">
             {timeline.map((item, i) => (
@@ -95,21 +95,21 @@ export function ExperienceSection() {
                   <div
                     className={`absolute left-0 top-2 w-[15px] h-[15px] rounded-full border-2 ${
                       item.type === "work"
-                        ? "border-blue-500 bg-blue-500/20"
-                        : "border-white/30 bg-white/10"
+                        ? "border-accent bg-accent/20"
+                        : "border-accent-secondary bg-accent-secondary/20"
                     }`}
                   />
 
-                  <p className="text-xs font-mono text-white/30 mb-1">
+                  <p className="text-xs font-mono text-text-muted mb-1">
                     {item.period}
                   </p>
-                  <h3 className="text-white font-semibold mb-0.5">
+                  <h3 className="text-text-primary font-semibold mb-0.5">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-blue-400/70 font-mono mb-2">
+                  <p className="text-sm text-accent/70 font-mono mb-2">
                     {item.org}
                   </p>
-                  <p className="text-sm text-white/40 leading-relaxed">
+                  <p className="text-sm text-text-tertiary leading-relaxed">
                     {item.description}
                   </p>
                 </div>

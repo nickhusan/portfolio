@@ -14,7 +14,7 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="absolute top-2 right-2 p-1.5 rounded-md bg-white/5 border border-white/10 text-white/30 hover:text-white/60 hover:bg-white/10 transition-all opacity-0 group-hover:opacity-100"
+      className="absolute top-2 right-2 p-1.5 rounded-md bg-card-bg border border-card-border text-text-muted hover:text-text-secondary hover:bg-code-bg transition-all opacity-0 group-hover:opacity-100"
       aria-label="Copy code"
     >
       {copied ? (

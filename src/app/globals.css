@@ -1,23 +1,68 @@
 @import "tailwindcss";
 
+/* ── Light mode (default) ─────────────────────────────── */
 :root {
+  --background: #fafafa;
+  --foreground: #171717;
+  --accent: #2563eb;
+  --accent-secondary: #10b981;
+  --muted: #6b7280;
+  --border: #e5e5e5;
+  --surface: #f0f0f0;
+  --card-bg: rgba(0, 0, 0, 0.025);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --text-primary: #171717;
+  --text-secondary: rgba(23, 23, 23, 0.65);
+  --text-tertiary: rgba(23, 23, 23, 0.45);
+  --text-muted: rgba(23, 23, 23, 0.3);
+  --overlay-bg: rgba(0, 0, 0, 0.4);
+  --code-bg: rgba(0, 0, 0, 0.05);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --gradient-primary: linear-gradient(135deg, #2563eb, #06b6d4);
+  --gradient-text-from: #2563eb;
+  --gradient-text-to: #06b6d4;
+}
+
+/* ── Dark mode ────────────────────────────────────────── */
+.dark {
   --background: #080808;
   --foreground: #f0f0f0;
   --accent: #3b82f6;
+  --accent-secondary: #10b981;
   --muted: #6b7280;
   --border: #1f1f1f;
   --surface: #0f0f0f;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f0f0f0;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+  --text-muted: rgba(255, 255, 255, 0.28);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+  --code-bg: rgba(255, 255, 255, 0.05);
+  --gradient-primary: linear-gradient(135deg, #3b82f6, #06b6d4);
+  --gradient-text-from: #3b82f6;
+  --gradient-text-to: #06b6d4;
 }
 
+/* ── Tailwind token registration ──────────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-surface: var(--surface);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-overlay-bg: var(--overlay-bg);
+  --color-code-bg: var(--code-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -68,9 +113,104 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: var(--card-border);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: var(--border);
+}
+
+/* ── Gradient text utility ────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gradient-text-from), var(--gradient-text-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section heading underline accent ─────────────────── */
+.heading-underline {
+  position: relative;
+  display: inline-block;
+}
+.heading-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gradient-text-from), var(--gradient-text-to));
+  border-radius: 1px;
+}
+
+/* ── Glass card utility ───────────────────────────────── */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Gradient background orbs ─────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent);
+  filter: blur(100px);
+  opacity: 0.12;
+  top: -120px;
+  right: -80px;
+  animation: float1 22s ease-in-out infinite;
+}
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: #8b5cf6;
+  filter: blur(100px);
+  opacity: 0.1;
+  bottom: 0;
+  left: -100px;
+  animation: float2 28s ease-in-out infinite;
+}
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-secondary);
+  filter: blur(80px);
+  opacity: 0.08;
+  top: 40%;
+  left: 45%;
+  animation: float3 35s ease-in-out infinite;
+}
+
+.dark .orb-1 { opacity: 0.15; }
+.dark .orb-2 { opacity: 0.12; }
+.dark .orb-3 { opacity: 0.1; }
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-20px, 30px) scale(1.05); }
+  66% { transform: translate(15px, -20px) scale(0.97); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -25px) scale(1.03); }
+  66% { transform: translate(-15px, 20px) scale(0.98); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -40px) scale(1.08); }
 }

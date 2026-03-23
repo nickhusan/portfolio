@@ -48,23 +48,23 @@ export default async function ProjectPage({ params }: PageProps) {
       />
       <Link
         href="/"
-        className="text-sm text-white/30 hover:text-white/60 font-mono transition-colors mb-8 inline-block"
+        className="text-sm text-text-muted hover:text-text-secondary font-mono transition-colors mb-8 inline-block"
       >
         ← projects
       </Link>
 
       <div className="flex items-center gap-3 mb-4">
-        <time className="text-xs font-mono text-white/30">{project.date}</time>
+        <time className="text-xs font-mono text-text-muted">{project.date}</time>
         {project.tags.map((tag) => (
           <Badge key={tag}>{tag}</Badge>
         ))}
       </div>
 
-      <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+      <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-4 leading-tight">
         {project.title}
       </h1>
 
-      <p className="text-white/40 leading-relaxed mb-6">{project.description}</p>
+      <p className="text-text-tertiary leading-relaxed mb-6">{project.description}</p>
 
       <div className="flex gap-3 mb-8">
         {project.github_url && (
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={project.github_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-mono px-4 py-2 border border-white/10 text-white/50 hover:text-white hover:border-white/25 rounded-lg transition-colors"
+            className="text-sm font-mono px-4 py-2 border border-card-border text-text-muted hover:text-text-primary hover:border-border rounded-lg transition-colors"
           >
             GitHub
           </a>
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: PageProps) {
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-mono px-4 py-2 border border-white/10 text-white/50 hover:text-white hover:border-white/25 rounded-lg transition-colors"
+            className="text-sm font-mono px-4 py-2 border border-card-border text-text-muted hover:text-text-primary hover:border-border rounded-lg transition-colors"
           >
             Live Demo
           </a>
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </div>
 
       {project.content && (
-        <div className="prose prose-invert prose-pre:bg-[#0f0f0f] prose-pre:border prose-pre:border-white/8 prose-code:text-blue-300 prose-code:font-mono prose-headings:font-bold prose-a:text-blue-400 max-w-none">
+        <div className="prose dark:prose-invert prose-pre:bg-surface prose-pre:border prose-pre:border-card-border prose-code:text-accent prose-code:font-mono prose-headings:font-bold prose-a:text-accent max-w-none">
           <MDXRemote
             source={project.content}
             components={mdxComponents}
